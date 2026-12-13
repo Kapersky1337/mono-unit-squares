@@ -1,0 +1,4 @@
+lratc
+__pycache__/
+*.cnf
+*.lrat

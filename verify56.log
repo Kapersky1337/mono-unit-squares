@@ -1,0 +1,6 @@
+step 1: 56 points, 756 pairs at distance 1 (each point has 27 neighbors), 1890 unit squares among the 367290 four-point subsets
+step 2: all 63 reflections through c in the roots of E7 permute the points and the squares
+step 3a: a square-free set of 18 points exists, e.g. point numbers [0, 1, 2, 3, 4, 5, 6, 7, 15, 40, 48, 49, 50, 51, 52, 53, 54, 55]
+step 3b: every 19 points contain a unit square: OK (solve 0.2s; VERIFIED - empty clause at step 31181; 19218 checked additions over 11963 input clauses (binary LRAT))
+step 4: every 3-coloring has a monochromatic unit square: OK (solve 0.1s; VERIFIED - empty clause at step 24130; 7602 checked additions over 16528 input clauses (binary LRAT))
+RESULT: d(3) <= 7 verified
