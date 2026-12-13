@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+
+\title{Every 3-coloring of $\R^7$ contains a monochromatic unit square}
+\author{Zeel Patel}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $d(c)$ be the least $d$ such that every $c$-coloring of $\R^d$ contains a monochromatic unit square.
+Gasarch, Gezalyan and Parker showed $d(3)\le 10$ and asked for better bounds. We show $d(3)\le 7$.
+The witness is the vertex set of the Gosset polytope $3_{21}$, which we write as the $56$ signed edges of
+$K_8$. In this language a square-free set of vertices is a pair of graphs on eight vertices avoiding three
+small patterns, and we show that such a pair has at most $18$ edges in total, so three color classes cover
+at most $54$ of the $56$ points. The bound of $18$ is computer-assisted: a SAT solver shows that no
+square-free set has $19$ points, with a certificate that is checked independently, and short scripts
+reproduce everything.
+\end{abstract}
+
+\section{Introduction}
+
+A \emph{unit square} in $\R^d$ is a set of four points forming a square of side $1$, in any position.
+For $c\ge 2$ let $d(c)$ be the least $d$ such that every $c$-coloring of $\R^d$ contains a monochromatic
+unit square. For two colors $3\le d(2)\le 4$; see the open problems column of Gasarch, Gezalyan and
+Parker~\cite{GGP} for the history. For more colors they observed that the points
+$(e_i+e_j)/\sqrt2$, $1\le i<j\le n$, turn a coloring of space into an edge coloring of $K_n$ in which
+every monochromatic $4$-cycle gives a monochromatic unit square, so $d(c)\le R_c(C_4)-1$. With $R_3(C_4)=11$ and $R_4(C_4)=18$ this gives
+$d(3)\le 10$ and $d(4)\le 17$, and they asked for better upper bounds~\cite[Open Problem 8.4]{GGP}.
+
+\begin{theorem}\label{thm:main}
+Every $3$-coloring of $\R^7$ contains a monochromatic unit square, so $d(3)\le 7$.
+\end{theorem}
+
+The construction doubles the one above for $n=8$. Since $R_3(C_4)=11>8$, the $28$ points
+$(e_i+e_j)/\sqrt2$ alone can be $3$-colored without a monochromatic unit square. Moving them into the
+hyperplane $x_1+\dots+x_8=0$ and adding their $28$ antipodes creates enough new squares to block every
+$3$-coloring.
+
+\section{The points and their squares}
+
+For a $2$-subset $A=\{i,j\}$ of $[8]$ write $e_A=e_i+e_j$ and $p_A=e_A-\tfrac14\one$, where
+$\one=(1,\dots,1)\in\R^8$. Let
+\[
+  P=\{\,\varepsilon p_A : A\in\tbinom{[8]}{2},\ \varepsilon=\pm1\,\}.
+\]
+These $56$ points lie in the hyperplane $W=\{x: x_1+\dots+x_8=0\}$, a copy of $\R^7$, and
+$|p_A|^2=3/2$. Their convex hull is the Gosset polytope $3_{21}$~\cite{Cox}; equivalently,
+$P$ is the set of minimal vectors of the dual lattice $E_7^{*}$~\cite{CS}. We think of $\varepsilon p_A$
+as the edge $A$ of $K_8$ with sign $\varepsilon$.
+
+For $2$-sets $A,B$ a short computation gives
+\[
+  |p_A-p_B|^2=|A\,\triangle\,B|,\qquad
+  |p_A+p_B|^2=\tfrac94|A\cap B|+\tfrac14|A\,\triangle\,B|+\tfrac14\bigl(8-|A\cup B|\bigr).
+\]
+So two points of the same sign are at distance $\sqrt2$ when their edges share one vertex and at distance
+$2$ when the edges are disjoint; two points of opposite signs are at distance $\sqrt2$ when their edges are
+disjoint, $2$ when they share one vertex, and $\sqrt6$ when the edges are equal. After scaling by
+$1/\sqrt2$, the unit squares in $P/\sqrt2$ are the squares of side $\sqrt2$ in $P$, which we simply call
+squares.
+
+\begin{lemma}\label{lem:squares}
+Four points of $P$ form a square exactly when, as signed edges of $K_8$, they are
+\begin{enumerate}
+\item[(a)] the four edges of a $4$-cycle, all of the same sign;
+\item[(b)] the four edges of a $4$-cycle $x\,y\,w\,z$, where the two edges at $x$ are positive and the two
+edges at the opposite corner $w$ are negative; or
+\item[(c)] four pairwise disjoint edges (a perfect matching of $K_8$), two positive and two negative.
+\end{enumerate}
+There are $2\cdot 210+4\cdot 210+6\cdot 105=1890$ squares.
+\end{lemma}
+
+\begin{proof}
+Let $a,b,c,d$ be a square in cyclic order, with $a=\varepsilon_1p_A$, $b=\varepsilon_2p_B$,
+$c=\varepsilon_3p_C$, $d=\varepsilon_4p_D$. Then $a+c=b+d$, that is,
+\[
+  \varepsilon_1e_A+\varepsilon_3e_C-\varepsilon_2e_B-\varepsilon_4e_D
+  =\tfrac14(\varepsilon_1+\varepsilon_3-\varepsilon_2-\varepsilon_4)\one .
+\]
+The left side is an integer vector, so $\varepsilon_1+\varepsilon_3-\varepsilon_2-\varepsilon_4\in\{0,\pm4\}$.
+If it is $\pm4$ the signs alternate, say $a,c$ positive and $b,d$ negative, and $e_A+e_B+e_C+e_D=\one$:
+the four edges form a perfect matching, case (c). If it is $0$, either all signs agree, and
+$e_A+e_C=e_B+e_D$ together with the distances (consecutive edges share one vertex, opposite edges are
+disjoint) says the edges form a $4$-cycle, case (a); or, after relabeling, $a,b$ are positive and $c,d$
+negative with $e_A+e_D=e_B+e_C$. In the last case the distances force $|A\cap B|=|C\cap D|=1$,
+$B\cap C=D\cap A=\emptyset$ and $|A\cap C|=|B\cap D|=1$. Writing $A=\{x,y\}$ and $B=\{x,z\}$, the
+equation gives $y\in C$ and $z\in D$, so $C=\{y,w\}$ and $D=\{z,w\}$ with $w\notin\{x,y,z\}$: case (b).
+Conversely the distance rules show that each configuration (a), (b), (c) is a square. $K_8$ has
+$3\binom84=210$ four-cycles and $105$ perfect matchings, and the counts follow.
+\end{proof}
+
+Given $S\subseteq P$, let $G$ be the graph of positive edges in $S$ and $H$ the graph of negative edges.
+
+\begin{corollary}\label{cor:graphs}
+$S$ contains no square if and only if
+\begin{enumerate}
+\item[(i)] neither $G$ nor $H$ contains a $4$-cycle;
+\item[(ii)] there are no distinct $x,y,z,w$ with $xy,xz\in G$ and $wy,wz\in H$; and
+\item[(iii)] there are no four pairwise disjoint edges, two in $G$ and two in $H$.
+\end{enumerate}
+\end{corollary}
+
+In words, (ii) says that two vertices cannot have a common neighbor in $G$ and a different common
+neighbor in $H$.
+
+\section{The bound}
+
+\begin{proposition}\label{prop:18}
+If $G$ and $H$ satisfy (i) to (iii), then $|E(G)|+|E(H)|\le 18$. Equality holds when $G=H=F_3$, the
+friendship graph of three triangles with a common vertex, on seven of the eight vertices.
+\end{proposition}
+
+The example is easy to check. Any two vertices of $F_3$ have exactly one common neighbor~\cite{ERS}, so
+$F_3$ has no $4$-cycle, which gives (i) and, since $G=H$, also (ii); and $F_3$ has only seven vertices, so
+it contains no four pairwise disjoint edges, which gives (iii). The upper bound is checked by computer, as
+described in Section~4.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Identify $\R^7$ with $W$ and color the $56$ points of $P/\sqrt2$. Some color class contains at least $19$
+of them. By Proposition~\ref{prop:18} and Corollary~\ref{cor:graphs}, those $19$ points contain a square
+of side $\sqrt2$ in $P$, which is a monochromatic unit square in $P/\sqrt2$.
+\end{proof}
+
+\section{Verification}
+
+The script \texttt{verify\_graph.py} works with exact rational arithmetic and the standard library only.
+It lists all $\binom{56}{4}=367{,}290$ four-point subsets of $P$, finds the $1890$ squares by brute force,
+and checks that they are exactly the configurations of Lemma~\ref{lem:squares}. It then builds the formula
+``at least $19$ points and no square'': $56$ variables, one clause per square, and a sequential-counter
+encoding~\cite{Sinz} of the cardinality constraint. For symmetry breaking it adds lex-leader
+constraints~\cite{CGLR} for the $28$ transpositions of coordinates and the map $x\mapsto -x$, each checked
+to preserve the squares. This is sound: the lexicographically greatest assignment in an orbit of solutions
+satisfies every such constraint. CaDiCaL~\cite{CaDiCaL} refutes the formula in about a second and writes
+an LRAT certificate~\cite{LRAT}, which a separate checker of about 150 lines of C, included with the code,
+verifies. A direct encoding of $3$-colorings of $P$ with no monochromatic square, with value-precedence
+symmetry breaking, is refuted and verified the same way.
+
+The script \texttt{verify56.py} repeats the whole check independently in other coordinates, where $P$ is
+the set of points of the lattice $E_7=\{x\in E_8: x_1+\dots+x_8=0\}$ nearest to the deep hole
+$c=(\tfrac34,\tfrac34,-\tfrac14,\dots,-\tfrac14)$, using the $63$ reflections of the Weyl group of $E_7$
+for symmetry breaking. Without symmetry breaking the solver did not finish within fifteen minutes.
+
+Code and logs: \url{https://github.com/Kapersky1337/mono-unit-squares}.
+
+\section{Remarks}
+
+\begin{enumerate}
+\item The $28$ positive points are a translate of the configuration of~\cite[Theorem 8.1]{GGP} for $n=8$,
+and their squares are those of type (a). The negative points add the $1470$ squares of types (b)
+and (c).
+\item The pairs $\pm p_A$ are the $28$ diameters of $3_{21}$. Every square meets four different diameters,
+and the diameters used by squares are the $315$ sets of four edges of $K_8$ that form a $4$-cycle or a
+perfect matching, with six squares over each. The extremal set of Proposition~\ref{prop:18} is a union of
+nine diameters.
+\item The $56$ points can be $4$-colored with no monochromatic unit square, so they give nothing for four
+colors, where $d(4)\le 17$ is the best bound we know.
+\item Since $d(3)\ge d(2)\ge 3$, we now know $3\le d(3)\le 7$. For $\R^6$ we tried balls of the lattice
+$E_6$ around several centers; each one the solver could decide, up to a few hundred points, can be
+$3$-colored with no monochromatic unit square. Whether $d(3)\le 6$ is open.
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+The search and verification programs were written with the help of AI coding tools. Every claim above rests
+on the included verifiers and the independently checked certificates.
+
+\begin{thebibliography}{9}
+\bibitem{CaDiCaL} A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks and F.~Pollitt,
+CaDiCaL 2.0, in \emph{Computer Aided Verification (CAV 2024)}, LNCS 14681, Springer, 2024, 133--152.
+\bibitem{CS} J.~H.~Conway and N.~J.~A.~Sloane, \emph{Sphere Packings, Lattices and Groups}, 3rd ed.,
+Springer, 1999.
+\bibitem{Cox} H.~S.~M.~Coxeter, \emph{Regular Polytopes}, 3rd ed., Dover, 1973.
+\bibitem{CGLR} J.~Crawford, M.~Ginsberg, E.~Luks and A.~Roy, Symmetry-breaking predicates for search
+problems, in \emph{Principles of Knowledge Representation and Reasoning (KR 1996)}, 148--159.
+\bibitem{LRAT} L.~Cruz-Filipe, M.~J.~H.~Heule, W.~A.~Hunt~Jr., M.~Kaufmann and P.~Schneider-Kamp,
+Efficient certified RAT verification, in \emph{Automated Deduction (CADE 2017)}, LNCS 10395, Springer,
+2017, 220--236.
+\bibitem{ERS} P.~Erd\H{o}s, A.~R\'enyi and V.~T.~S\'os, On a problem of graph theory,
+\emph{Studia Sci.\ Math.\ Hungar.} 1 (1966), 215--235.
+\bibitem{GGP} W.~Gasarch, A.~Gezalyan and R.~Parker, Monochromatic unit squares: exposition and open
+problems, Open Problems Column, \emph{SIGACT News}, 2025. Version of September 25, 2025:
+\url{https://www.cs.umd.edu/~gasarch/open/MONOUNIT/monounit.pdf}.
+\bibitem{Sinz} C.~Sinz, Towards an optimal CNF encoding of Boolean cardinality constraints, in
+\emph{Principles and Practice of Constraint Programming (CP 2005)}, LNCS 3709, Springer, 2005, 827--831.
+\end{thebibliography}
+
+\end{document}

@@ -10,7 +10,7 @@ asks for better upper bounds. This repository proves
 **d(3) <= 7.**
 
 The witness is the Gosset polytope 3_21: its 56 vertices, at edge length 1, cannot be 3-colored without a
-monochromatic unit square.
+monochromatic unit square. A four-page write-up is in [note.pdf](note.pdf).
 
 ## The points
 
@@ -40,12 +40,32 @@ restricts to the 56 points, so every 3-coloring of R^7 has a monochromatic unit 
 
 The number 19 is sharp: some 18 of the points contain no unit square.
 
+## The same points as signed edges of K8
+
+In other coordinates the 56 points are +-(e_i + e_j - (1/4)(1, ..., 1)) for 1 <= i < j <= 8, so each point
+is an edge of K8 with a sign. Four of them form a unit square exactly when, as signed edges, they are
+
+* a 4-cycle of K8 with all four edges of one sign (420 squares),
+* a 4-cycle x y w z whose two edges at x are positive and whose two edges at w are negative (840), or
+* a perfect matching of K8 with two edges positive and two negative (630).
+
+So a square-free set is a pair of graphs on 8 vertices, G (the positive edges) and H (the negative edges),
+with no 4-cycle in either, no two vertices that have a common neighbor in G and a different common neighbor
+in H, and no four disjoint edges split two and two between G and H. The claim says |G| + |H| <= 18, with
+equality for G = H = three triangles sharing a vertex (the friendship graph). The 28 positive points alone
+are the configuration behind the column's bound d(3) <= 10, and since R_3(C_4) = 11 > 8 they can be
+3-colored; the 28 negative points add the squares that make 3 colors impossible.
+
+`verify_graph.py` checks this list of squares against brute force and proves both claims again in these
+coordinates, with symmetry breaking by the 28 coordinate transpositions and x -> -x, again with LRAT proofs.
+
 ## How it was checked
 
-The search that found this set and the proof are both computational. The check takes under a minute:
+The search that found this set and the proof are both computational. Each check takes under a minute:
 
     cc -O2 -o lratc lratc.c
     python3 verify56.py
+    python3 verify_graph.py
 
 `verify56.py` needs only the Python standard library and a CaDiCaL binary on the PATH (version 2 or later,
 for LRAT output). It works in exact rational arithmetic and trusts nothing it did not compute.
@@ -86,6 +106,8 @@ it reads only text LRAT. `--keep DIR` writes the points, the squares, both formu
 
 | file | contents |
 |---|---|
-| `verify56.py` | all the checks above |
+| `note.pdf`, `note.tex` | the write-up |
+| `verify56.py` | all the checks above, in the E7 coordinates |
+| `verify_graph.py` | the same claims in the signed-edge coordinates, with the list of squares |
 | `lratc.c` | the LRAT checker |
-| `verify56.log` | output of a run |
+| `verify56.log`, `verify_graph.log` | output of runs |

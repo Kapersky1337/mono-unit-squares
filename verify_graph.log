@@ -1,0 +1,5 @@
+step 1: 56 points, 1890 unit squares by brute force; they are exactly the 420 one-sign 4-cycles, the 840 split 4-cycles and the 630 two-and-two perfect matchings
+step 2: the friendship graph taken with both signs is a square-free set of 18 points
+step 3: |G| + |H| <= 18, i.e. every 19 points contain a unit square: OK (solve 1.0s; VERIFIED - empty clause at step 65712; 56851 checked additions over 8861 input clauses (binary LRAT))
+step 4: every 3-coloring has a monochromatic unit square: OK (solve 1.1s; VERIFIED - empty clause at step 81330; 70256 checked additions over 11074 input clauses (binary LRAT))
+RESULT: d(3) <= 7 verified
